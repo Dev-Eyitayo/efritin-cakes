@@ -1,20 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Expand, X } from 'lucide-react';
+import { FaInstagram } from 'react-icons/fa';
 import { BRAND, GALLERY_ITEMS, type GalleryItem } from '../data/brand';
 
 interface GallerySectionProps {
   onBookItem: (service: string) => void;
   onViewFullGallery: () => void;
-}
-
-function InstagramIcon({ className = 'h-4 w-4' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={className} aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
 }
 
 export function GallerySection({ onBookItem, onViewFullGallery }: GallerySectionProps) {
@@ -137,7 +128,7 @@ export function GallerySection({ onBookItem, onViewFullGallery }: GallerySection
             rel="noreferrer"
             className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
           >
-            <InstagramIcon className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+            <FaInstagram className="h-4 w-4 shrink-0 text-[var(--accent)]" />
             <span>See daily bakes on our social media page</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
