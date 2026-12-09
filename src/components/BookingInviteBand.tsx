@@ -9,10 +9,10 @@ export function BookingInviteBand({ onBookClick }: BookingInviteBandProps) {
   return (
     <section className="bg-[var(--bg-warm)] py-20 text-[var(--text-dark)] lg:py-28">
       <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
-        <p className="text-sm font-bold tracking-wide text-[var(--accent)] uppercase">
-          Ready To Celebrate?
+        <p className="text-sm font-semibold text-[var(--accent)]">
+          Ready to celebrate
         </p>
-        <h2 className="mt-3 font-display text-3xl font-bold leading-[1.1] sm:text-5xl">
+        <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.015em] sm:text-5xl">
           Get a custom cake or event quote in minutes
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">

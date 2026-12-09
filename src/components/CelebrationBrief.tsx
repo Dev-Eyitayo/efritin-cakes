@@ -73,10 +73,10 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <p className="text-xs font-bold tracking-[0.2em] text-[#e5b54f] uppercase sm:text-sm">
-            Booking &amp; Event Quote · {BRAND.name}
+          <p className="text-sm font-medium text-[#e5b54f]">
+            Booking &amp; event quote · {BRAND.name}
           </p>
-          <h1 className="mt-2 font-display text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-2 font-display text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
             Tell us about your celebration
           </h1>
           <p className="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">

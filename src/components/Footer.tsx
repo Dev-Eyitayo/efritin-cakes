@@ -70,8 +70,8 @@ export function Footer({ onBookClick }: FooterProps) {
           </div>
 
           <div className="md:col-span-4">
-            <p className="text-xs font-bold tracking-wider text-[#e5b54f] uppercase">
-              Contact &amp; Hours
+            <p className="text-xs font-semibold text-[#e5b54f]">
+              Contact &amp; hours
             </p>
             <ul className="mt-3 space-y-2.5 text-sm text-[#e7ddd4]">
               <li>
@@ -89,8 +89,8 @@ export function Footer({ onBookClick }: FooterProps) {
           </div>
 
           <div className="md:col-span-3">
-            <p className="text-xs font-bold tracking-wider text-[#e5b54f] uppercase">
-              Quick Actions
+            <p className="text-xs font-semibold text-[#e5b54f]">
+              Quick actions
             </p>
             <div className="mt-3 flex flex-col items-start gap-2.5 text-sm">
               <a

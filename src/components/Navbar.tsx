@@ -26,19 +26,19 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
 
   return (
     <header className="pointer-events-none fixed top-4 right-0 left-0 z-50 px-4 sm:px-6">
-      <div className="pointer-events-auto mx-auto flex h-16 max-w-5xl items-center justify-between rounded-full border border-[var(--hairline)] bg-white/94 px-3 pl-4 shadow-[0_12px_36px_rgba(26,20,18,0.14)] backdrop-blur-xl">
+      <div className="pointer-events-auto mx-auto flex h-[76px] max-w-5xl items-center justify-between rounded-full border border-[var(--hairline)] bg-white/94 px-3.5 pl-4 shadow-[0_12px_36px_rgba(26,20,18,0.14)] backdrop-blur-xl sm:h-[82px]">
         <button
           type="button"
           onClick={() => {
             setOpen(false);
             onNavigate('home');
           }}
-          className="flex items-center gap-2.5 text-left text-[var(--text-dark)]"
+          className="flex items-center gap-3 text-left text-[var(--text-dark)]"
         >
           <img
             src="/images/logo-clean.webp"
             alt="Efritin Cakes and Event World logo"
-            className="h-11 w-11 shrink-0 object-contain drop-shadow-xs"
+            className="h-14 w-14 shrink-0 object-contain drop-shadow-xs sm:h-16 sm:w-16"
           />
           <span className="flex flex-col leading-tight">
             <span className="font-display text-lg font-bold tracking-tight text-[var(--text-dark)] sm:text-xl">

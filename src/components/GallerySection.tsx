@@ -41,15 +41,14 @@ export function GallerySection({
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-sm font-bold tracking-wide text-[var(--accent)] uppercase">
-              Our Work
+            <p className="text-sm font-semibold text-[var(--accent)]">
+              Selected work
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold leading-[1.12] text-[var(--text-dark)] sm:text-5xl">
+            <h2 className="mt-2 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-[var(--text-dark)] sm:text-5xl">
               Crafted for real tables &amp; celebrations
             </h2>
             <p className="mt-3 max-w-xl text-base text-[var(--text-secondary)]">
-              Hover over any photo to lift the backdrop and read the details, or view the full
-              gallery.
+              Hover over any photo to lift the backdrop and read the details.
             </p>
           </div>
 
@@ -68,7 +67,8 @@ export function GallerySection({
           {previewItems.map((item, idx) => (
             <div
               key={item.id}
-              className={`lookbook-card group relative overflow-hidden rounded-3xl bg-[var(--text-dark)] shadow-md ${spanClasses[idx]}`}
+              onClick={() => setSelected(item)}
+              className={`lookbook-card group relative cursor-pointer overflow-hidden rounded-3xl bg-[var(--text-dark)] shadow-md ${spanClasses[idx]}`}
             >
               <img
                 src={item.image}
@@ -93,7 +93,10 @@ export function GallerySection({
               {/* Top-right expand icon */}
               <button
                 type="button"
-                onClick={() => setSelected(item)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelected(item);
+                }}
                 aria-label={`Inspect ${item.title}`}
                 className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[var(--text-dark)] shadow-md transition-transform hover:scale-105"
               >
@@ -102,10 +105,10 @@ export function GallerySection({
 
               {/* Title at rest + smooth hover reveal of story & win-oriented CTA */}
               <div className="absolute right-0 bottom-0 left-0 z-10 p-6 sm:p-7">
-                <span className="text-xs font-bold tracking-wider text-[#f3c677] uppercase">
+                <span className="text-xs font-medium text-[#f3c677]">
                   {item.category}
                 </span>
-                <h3 className="mt-1 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">
+                <h3 className="mt-1 font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
                   {item.title}
                 </h3>
 
@@ -116,7 +119,10 @@ export function GallerySection({
                   <div className="mt-4">
                     <button
                       type="button"
-                      onClick={() => onBookItem(item.defaultService)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onBookItem(item.defaultService);
+                      }}
                       className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
                     >
                       <span>Order Something Like This</span>

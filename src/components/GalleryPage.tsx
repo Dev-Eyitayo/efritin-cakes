@@ -70,11 +70,11 @@ export function GalleryPage({ items, settings, onBookItem }: GalleryPageProps) {
 
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 md:flex-row md:items-end lg:px-8">
           <div>
-            <p className="text-xs font-bold tracking-[0.2em] text-[#e5b54f] uppercase sm:text-sm">
-              Full Lookbook · {settings.brandName}
+            <p className="text-sm font-medium text-[#e5b54f]">
+              Full lookbook · {settings.brandName}
             </p>
-            <h1 className="mt-2 font-display text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
-              Cakes, Small Chops &amp; Event Styling
+            <h1 className="mt-2 font-display text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
+              Cakes, small chops &amp; event styling
             </h1>
             <p className="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">
               Filter by category or hover over any photo to see the story and request something
@@ -122,7 +122,8 @@ export function GalleryPage({ items, settings, onBookItem }: GalleryPageProps) {
           {visibleItems.map((item, idx) => (
             <div
               key={`${activeFilter}-${item.id}`}
-              className={`lookbook-card animate-panel group relative overflow-hidden rounded-3xl bg-[var(--text-dark)] shadow-md ${getSpanClass(
+              onClick={() => setSelected(item)}
+              className={`lookbook-card animate-panel group relative cursor-pointer overflow-hidden rounded-3xl bg-[var(--text-dark)] shadow-md ${getSpanClass(
                 idx,
                 visibleItems.length
               )}`}
@@ -145,7 +146,10 @@ export function GalleryPage({ items, settings, onBookItem }: GalleryPageProps) {
 
               <button
                 type="button"
-                onClick={() => setSelected(item)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelected(item);
+                }}
                 aria-label={`Inspect ${item.title}`}
                 className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[var(--text-dark)] shadow-md transition-transform hover:scale-105"
               >
@@ -153,10 +157,10 @@ export function GalleryPage({ items, settings, onBookItem }: GalleryPageProps) {
               </button>
 
               <div className="absolute right-0 bottom-0 left-0 z-10 p-6 sm:p-7">
-                <span className="text-xs font-bold tracking-wider text-[#f3c677] uppercase">
+                <span className="text-xs font-medium text-[#f3c677]">
                   {item.category}
                 </span>
-                <h2 className="mt-1 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">
+                <h2 className="mt-1 font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
                   {item.title}
                 </h2>
 
@@ -165,7 +169,10 @@ export function GalleryPage({ items, settings, onBookItem }: GalleryPageProps) {
                   <div className="mt-4">
                     <button
                       type="button"
-                      onClick={() => onBookItem(item.defaultService)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onBookItem(item.defaultService);
+                      }}
                       className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
                     >
                       <span>Order Something Like This</span>

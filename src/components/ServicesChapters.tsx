@@ -17,15 +17,15 @@ export function ServicesChapters({ pillars, onSelectService }: ServicesChaptersP
     <section id="craft" className="border-t border-[var(--hairline)] bg-[var(--bg-page)] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-sm font-bold tracking-wide text-[var(--accent)] uppercase">
-            What We Do For You
+          <p className="text-sm font-semibold text-[var(--accent)]">
+            What we do for you
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold leading-[1.12] text-[var(--text-dark)] sm:text-5xl">
+          <h2 className="mt-2 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-[var(--text-dark)] sm:text-5xl">
             Everything your celebration needs, handled under one roof
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">
-            No chasing five different vendors. Choose one specialty or combine them all for a calm,
-            memorable celebration wherever you are hosting.
+            Book one specialty or combine cake baking, small chops, mocktail service, and room
+            styling with a single team.
           </p>
         </div>
 
@@ -41,15 +41,15 @@ export function ServicesChapters({ pillars, onSelectService }: ServicesChaptersP
                 {/* Copy Column */}
                 <div className={`lg:col-span-6 ${imageFirst ? 'lg:order-2' : 'lg:order-1'}`}>
                   <div className="flex items-baseline gap-4">
-                    <span className="font-display text-4xl font-bold text-[var(--accent)] sm:text-5xl">
+                    <span className="font-display text-4xl font-semibold text-[var(--accent)] sm:text-5xl">
                       {pillar.num}
                     </span>
-                    <span className="text-sm font-bold tracking-wide text-[var(--text-muted)] uppercase">
+                    <span className="text-sm font-medium text-[var(--text-muted)]">
                       {pillar.eyebrow}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-3xl font-bold leading-[1.15] text-[var(--text-dark)] sm:text-4xl">
+                  <h3 className="mt-3 font-display text-3xl font-semibold leading-[1.15] tracking-[-0.01em] text-[var(--text-dark)] sm:text-4xl">
                     {pillar.title}
                   </h3>
 

@@ -14,10 +14,10 @@ export function TrainingBand({ settings }: TrainingBandProps) {
     <section id="training" className="border-b border-[var(--hairline)] bg-[var(--bg-page)] py-16 text-[var(--text-dark)] lg:py-20">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-6 lg:flex-row lg:items-center lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-sm font-bold tracking-wide text-[var(--accent)] uppercase">
-            Youth Training &amp; Empowerment
+          <p className="text-sm font-semibold text-[var(--accent)]">
+            Youth training &amp; empowerment
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold leading-[1.14] text-[var(--text-dark)] sm:text-4xl">
+          <h2 className="mt-2 font-display text-3xl font-semibold leading-[1.14] tracking-[-0.01em] text-[var(--text-dark)] sm:text-4xl">
             {settings.trainingHeading}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">

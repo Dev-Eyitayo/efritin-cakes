@@ -77,10 +77,10 @@ export function ServicesPage({ pillars, settings, onSelectService }: ServicesPag
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <p className="text-xs font-bold tracking-[0.2em] text-[#e5b54f] uppercase sm:text-sm">
+          <p className="text-sm font-medium text-[#e5b54f]">
             Services · {settings.brandName}
           </p>
-          <h1 className="mt-2 font-display text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-2 font-display text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
             Everything your celebration needs, crafted under one roof
           </h1>
           <p className="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">

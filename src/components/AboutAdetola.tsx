@@ -26,10 +26,10 @@ export function AboutAdetola({ settings }: AboutAdetolaProps) {
         </div>
 
         <div className="lg:col-span-7">
-          <p className="text-sm font-bold tracking-wide text-[var(--accent)] uppercase">
-            Meet The Baker &amp; Planner
+          <p className="text-sm font-semibold text-[var(--accent)]">
+            Meet the baker &amp; planner
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold leading-[1.12] text-[var(--text-dark)] sm:text-4xl lg:text-5xl">
+          <h2 className="mt-2 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-[var(--text-dark)] sm:text-4xl lg:text-5xl">
             {settings.aboutHeading}
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">

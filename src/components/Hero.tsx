@@ -33,7 +33,7 @@ export function Hero({ settings, onBookClick }: HeroProps) {
   ];
 
   return (
-    <section className="relative flex min-h-screen h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#231126]">
+    <section className="relative flex min-h-[640px] h-screen max-h-[940px] w-full items-center justify-center overflow-hidden bg-[#231126]">
       {/* Full-bleed real cake & maker photograph */}
       <div className="pointer-events-none absolute inset-0">
         <img
@@ -76,14 +76,14 @@ export function Hero({ settings, onBookClick }: HeroProps) {
         <span aria-hidden="true" className="ml-[19px] mt-1 h-8 w-px bg-white/25" />
       </div>
 
-      {/* Clean, centered, high-impact hero */}
+      {/* Clean, centered, product-specific hero */}
       <div className="relative z-10 mx-auto max-w-4xl px-6 pt-16 text-center">
-        <p className="mb-4 text-xs font-bold tracking-[0.22em] text-[#e5b54f] uppercase sm:text-sm">
-          {settings.heroEyebrow}
+        <p className="mb-4 text-sm font-medium text-[#e5b54f]">
+          Cakes, pastries &amp; event styling across Nigeria
         </p>
 
-        <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-[68px]">
-          {settings.heroHeadline}
+        <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-white sm:text-6xl lg:text-[68px]">
+          Custom cakes, small chops &amp; full-room styling
         </h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
@@ -94,18 +94,18 @@ export function Hero({ settings, onBookClick }: HeroProps) {
           <button
             type="button"
             onClick={onBookClick}
-            className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full border border-[#d49e2a] px-8 text-sm font-bold text-[#1a120b] shadow-lg transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white sm:text-base"
+            className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full border border-[#d49e2a] px-8 text-sm font-semibold text-[#1a120b] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white sm:text-base"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-0 origin-right bg-[#d49e2a] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-0"
+              className="absolute -inset-8 rounded-full bg-[#d49e2a] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-full group-hover:translate-y-full"
             />
             <span className="relative z-10">Order Your Cake or Event</span>
           </button>
 
           <a
             href="#gallery"
-            className="inline-flex h-12 items-center justify-center rounded-full border border-white/80 bg-white/5 px-8 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/15 sm:text-base"
+            className="inline-flex h-12 items-center justify-center rounded-full border border-white/75 bg-white/5 px-8 text-sm font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/15 sm:text-base"
           >
             View Our Work
           </a>
