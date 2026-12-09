@@ -1,0 +1,18 @@
+# Efritin Cakes & Event World
+
+> Bespoke wedding and traditional engagement cakes, pastries, small chops, cocktail and mocktail bars, event styling, and youth training led by Adetola across Nigeria.
+
+Efritin Cakes & Event World is a registered baking and event outfit headquartered in Ibadan, Oyo State, serving celebrations across Nigeria.
+
+## Pages
+
+- [Home](https://efritin-cakes.vercel.app/): Overview of cakes, pastries, hospitality, and event styling
+- [Services](https://efritin-cakes.vercel.app/services): Full breakdown of all nine baking, bar, and event management specialties
+- [Gallery](https://efritin-cakes.vercel.app/gallery): Curated lookbook of wedding cakes, traditional engagement cakes, small chops, and reception decor
+- [Book & Request Quote](https://efritin-cakes.vercel.app/book): Interactive celebration and cake brief builder
+
+## Contact
+
+- [Instagram](https://www.instagram.com/efritincakes_desserts/): Daily bakes and recent celebration setups (@efritincakes_desserts)
+- [WhatsApp](https://wa.me/2347035657556): Direct inquiry line (+234 703 565 7556, Mon–Sat 9:00am–6:00pm)
+- [Email](mailto:Efritincakes@gmail.com): Efritincakes@gmail.com
