@@ -1,16 +1,24 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Expand, X } from 'lucide-react';
 import { FaInstagram } from 'react-icons/fa';
-import { BRAND, GALLERY_ITEMS, type GalleryItem } from '../data/brand';
+import type { GalleryItem } from '../data/brand';
+import type { SiteSettings } from '../hooks/useSiteContent';
 
 interface GallerySectionProps {
+  items: GalleryItem[];
+  settings: SiteSettings;
   onBookItem: (service: string) => void;
   onViewFullGallery: () => void;
 }
 
-export function GallerySection({ onBookItem, onViewFullGallery }: GallerySectionProps) {
+export function GallerySection({
+  items,
+  settings,
+  onBookItem,
+  onViewFullGallery,
+}: GallerySectionProps) {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
-  const previewItems = GALLERY_ITEMS.slice(0, 4);
+  const previewItems = items.slice(0, 4);
 
   useEffect(() => {
     if (!selected) return;
@@ -123,7 +131,7 @@ export function GallerySection({ onBookItem, onViewFullGallery }: GallerySection
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--hairline)] pt-6">
           <a
-            href={BRAND.instagramUrl}
+            href={settings.instagramUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"

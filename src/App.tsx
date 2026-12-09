@@ -10,6 +10,7 @@ import { TrainingBand } from './components/TrainingBand';
 import { BookingInviteBand } from './components/BookingInviteBand';
 import { CelebrationBrief } from './components/CelebrationBrief';
 import { Footer } from './components/Footer';
+import { useSiteContent } from './hooks/useSiteContent';
 
 function parseRoute(): AppRoute {
   const path = window.location.pathname.replace(/\/+$/, '');
@@ -22,6 +23,7 @@ function parseRoute(): AppRoute {
 export function App() {
   const [route, setRoute] = useState<AppRoute>(() => parseRoute());
   const [preselectedService, setPreselectedService] = useState<string | null>(null);
+  const { settings, pillars, gallery } = useSiteContent();
 
   useEffect(() => {
     const onPopState = () => setRoute(parseRoute());
@@ -86,27 +88,40 @@ export function App() {
 
       {route === 'home' && (
         <main id="main-content">
-          <Hero onBookClick={() => navigate('book')} />
-          <ServicesChapters onSelectService={(service) => navigate('book', { service })} />
+          <Hero settings={settings} onBookClick={() => navigate('book')} />
+          <ServicesChapters
+            pillars={pillars}
+            onSelectService={(service) => navigate('book', { service })}
+          />
           <GallerySection
+            items={gallery}
+            settings={settings}
             onBookItem={(service) => navigate('book', { service })}
             onViewFullGallery={() => navigate('gallery')}
           />
-          <AboutAdetola />
-          <TrainingBand />
+          <AboutAdetola settings={settings} />
+          <TrainingBand settings={settings} />
           <BookingInviteBand onBookClick={() => navigate('book')} />
         </main>
       )}
 
       {route === 'services' && (
         <main id="main-content">
-          <ServicesPage onSelectService={(service) => navigate('book', { service })} />
+          <ServicesPage
+            pillars={pillars}
+            settings={settings}
+            onSelectService={(service) => navigate('book', { service })}
+          />
         </main>
       )}
 
       {route === 'gallery' && (
         <main id="main-content">
-          <GalleryPage onBookItem={(service) => navigate('book', { service })} />
+          <GalleryPage
+            items={gallery}
+            settings={settings}
+            onBookItem={(service) => navigate('book', { service })}
+          />
         </main>
       )}
 

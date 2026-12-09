@@ -1,9 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
-import { BRAND } from '../data/brand';
+import type { SiteSettings } from '../hooks/useSiteContent';
 
-export function TrainingBand() {
-  const trainingHref = `https://wa.me/${BRAND.phoneRaw}?text=${encodeURIComponent(
-    'Hello Adetola, I would love to inquire about the next baking and event craft training cohort at Efritin Cakes & Event World.'
+interface TrainingBandProps {
+  settings: SiteSettings;
+}
+
+export function TrainingBand({ settings }: TrainingBandProps) {
+  const trainingHref = `https://wa.me/${settings.phoneRaw}?text=${encodeURIComponent(
+    `Hello Adetola, I would love to inquire about the next baking and event craft training cohort at ${settings.brandName}.`
   )}`;
 
   return (
@@ -14,11 +18,10 @@ export function TrainingBand() {
             Youth Training &amp; Empowerment
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold leading-[1.14] text-[var(--text-dark)] sm:text-4xl">
-            Learn baking &amp; event styling hands-on
+            {settings.trainingHeading}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-            Efritin Cakes &amp; Event World trains unemployed youths in cake baking, buttercream &amp;
-            fondant finishing, pastries, small chops, and balloon &amp; hall decoration.
+            {settings.trainingDescription}
           </p>
         </div>
 

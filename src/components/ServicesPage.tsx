@@ -1,7 +1,10 @@
 import { ArrowUpRight, Check } from 'lucide-react';
-import { BRAND, HOSPITALITY_PILLARS } from '../data/brand';
+import type { HospitalityPillar } from '../data/brand';
+import type { SiteSettings } from '../hooks/useSiteContent';
 
 interface ServicesPageProps {
+  pillars: HospitalityPillar[];
+  settings: SiteSettings;
   onSelectService: (service: string) => void;
 }
 
@@ -53,7 +56,7 @@ const ALL_SPECIALTIES = [
   },
 ];
 
-export function ServicesPage({ onSelectService }: ServicesPageProps) {
+export function ServicesPage({ pillars, settings, onSelectService }: ServicesPageProps) {
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-dark)]">
       {/* Editorial Header with Background Image */}
@@ -75,7 +78,7 @@ export function ServicesPage({ onSelectService }: ServicesPageProps) {
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <p className="text-xs font-bold tracking-[0.2em] text-[#e5b54f] uppercase sm:text-sm">
-            Services · {BRAND.name}
+            Services · {settings.brandName}
           </p>
           <h1 className="mt-2 font-display text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
             Everything your celebration needs, crafted under one roof
@@ -90,7 +93,7 @@ export function ServicesPage({ onSelectService }: ServicesPageProps) {
       {/* Detailed Pillars */}
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
         <div className="divide-y divide-[var(--hairline)] border-t border-b border-[var(--hairline)]">
-          {HOSPITALITY_PILLARS.map((pillar, index) => {
+          {pillars.map((pillar, index) => {
             const imageFirst = index % 2 === 1;
             return (
               <div

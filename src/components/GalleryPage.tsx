@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Expand, X } from 'lucide-react';
-import { BRAND, GALLERY_ITEMS, type GalleryItem } from '../data/brand';
+import type { GalleryItem } from '../data/brand';
+import type { SiteSettings } from '../hooks/useSiteContent';
 
 interface GalleryPageProps {
+  items: GalleryItem[];
+  settings: SiteSettings;
   onBookItem: (service: string) => void;
 }
 
@@ -13,7 +16,7 @@ const FILTERS: Array<'All Work' | GalleryItem['category']> = [
   'Event Styling',
 ];
 
-export function GalleryPage({ onBookItem }: GalleryPageProps) {
+export function GalleryPage({ items, settings, onBookItem }: GalleryPageProps) {
   const [activeFilter, setActiveFilter] = useState<'All Work' | GalleryItem['category']>('All Work');
   const [selected, setSelected] = useState<GalleryItem | null>(null);
 
@@ -28,8 +31,8 @@ export function GalleryPage({ onBookItem }: GalleryPageProps) {
 
   const visibleItems =
     activeFilter === 'All Work'
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === activeFilter);
+      ? items
+      : items.filter((item) => item.category === activeFilter);
 
   const getSpanClass = (index: number, total: number) => {
     if (total <= 2) return 'md:col-span-6 h-[380px] sm:h-[440px]';
@@ -68,7 +71,7 @@ export function GalleryPage({ onBookItem }: GalleryPageProps) {
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 md:flex-row md:items-end lg:px-8">
           <div>
             <p className="text-xs font-bold tracking-[0.2em] text-[#e5b54f] uppercase sm:text-sm">
-              Full Lookbook · {BRAND.name}
+              Full Lookbook · {settings.brandName}
             </p>
             <h1 className="mt-2 font-display text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
               Cakes, Small Chops &amp; Event Styling
@@ -80,12 +83,12 @@ export function GalleryPage({ onBookItem }: GalleryPageProps) {
           </div>
 
           <a
-            href={BRAND.instagramUrl}
+            href={settings.instagramUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-[#e5b54f] underline decoration-[#e5b54f]/40 underline-offset-4 hover:text-white"
           >
-            <span>Follow {BRAND.instagramHandle}</span>
+            <span>Follow {settings.instagramHandle}</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>

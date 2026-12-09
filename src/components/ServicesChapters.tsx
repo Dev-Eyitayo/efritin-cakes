@@ -1,7 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
-import { HOSPITALITY_PILLARS } from '../data/brand';
+import type { HospitalityPillar } from '../data/brand';
 
 interface ServicesChaptersProps {
+  pillars: HospitalityPillar[];
   onSelectService: (service: string) => void;
 }
 
@@ -11,7 +12,7 @@ const CTA_LABELS: Record<string, string> = {
   styling: 'Let Us Style Your Event',
 };
 
-export function ServicesChapters({ onSelectService }: ServicesChaptersProps) {
+export function ServicesChapters({ pillars, onSelectService }: ServicesChaptersProps) {
   return (
     <section id="craft" className="border-t border-[var(--hairline)] bg-[var(--bg-page)] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -30,7 +31,7 @@ export function ServicesChapters({ onSelectService }: ServicesChaptersProps) {
 
         {/* Editorial Alternating Rows — Zero Cards */}
         <div className="mt-16 divide-y divide-[var(--hairline)] border-t border-b border-[var(--hairline)]">
-          {HOSPITALITY_PILLARS.map((pillar, index) => {
+          {pillars.map((pillar, index) => {
             const imageFirst = index % 2 === 1;
             return (
               <div

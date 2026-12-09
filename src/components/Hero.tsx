@@ -1,42 +1,43 @@
 import { Mail } from 'lucide-react';
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
-import { BRAND } from '../data/brand';
+import type { SiteSettings } from '../hooks/useSiteContent';
 
 interface HeroProps {
+  settings: SiteSettings;
   onBookClick: () => void;
 }
 
-const SOCIAL_ITEMS = [
-  {
-    label: BRAND.instagramHandle,
-    href: BRAND.instagramUrl,
-    ariaLabel: 'Instagram',
-    icon: FaInstagram,
-    external: true,
-  },
-  {
-    label: BRAND.phoneDisplay,
-    href: `https://wa.me/${BRAND.phoneRaw}`,
-    ariaLabel: 'WhatsApp',
-    icon: FaWhatsapp,
-    external: true,
-  },
-  {
-    label: BRAND.email,
-    href: `mailto:${BRAND.email}`,
-    ariaLabel: 'Email',
-    icon: Mail,
-    external: false,
-  },
-];
+export function Hero({ settings, onBookClick }: HeroProps) {
+  const socialItems = [
+    {
+      label: settings.instagramHandle,
+      href: settings.instagramUrl,
+      ariaLabel: 'Instagram',
+      icon: FaInstagram,
+      external: true,
+    },
+    {
+      label: settings.phoneDisplay,
+      href: `https://wa.me/${settings.phoneRaw}`,
+      ariaLabel: 'WhatsApp',
+      icon: FaWhatsapp,
+      external: true,
+    },
+    {
+      label: settings.email,
+      href: `mailto:${settings.email}`,
+      ariaLabel: 'Email',
+      icon: Mail,
+      external: false,
+    },
+  ];
 
-export function Hero({ onBookClick }: HeroProps) {
   return (
     <section className="relative flex min-h-screen h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#231126]">
       {/* Full-bleed real cake & maker photograph */}
       <div className="pointer-events-none absolute inset-0">
         <img
-          src="/images/hero-80th-cake.webp"
+          src={settings.heroImage}
           alt="Adetola beside a five-tier white, purple, and gold celebration cake at a reception"
           fetchPriority="high"
           decoding="sync"
@@ -54,7 +55,7 @@ export function Hero({ onBookClick }: HeroProps) {
 
       {/* Bottom-left Vertical Social Rail with Smooth Hover Handle Reveal */}
       <div className="absolute bottom-8 left-6 z-20 hidden flex-col items-start gap-2.5 md:flex lg:left-8">
-        {SOCIAL_ITEMS.map((item) => {
+        {socialItems.map((item) => {
           const Icon = item.icon;
           return (
             <a
@@ -78,16 +79,15 @@ export function Hero({ onBookClick }: HeroProps) {
       {/* Clean, centered, high-impact hero */}
       <div className="relative z-10 mx-auto max-w-4xl px-6 pt-16 text-center">
         <p className="mb-4 text-xs font-bold tracking-[0.22em] text-[#e5b54f] uppercase sm:text-sm">
-          Cakes, Pastries &amp; Event Styling Across Nigeria
+          {settings.heroEyebrow}
         </p>
 
         <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-[68px]">
-          We make every celebration unforgettable
+          {settings.heroHeadline}
         </h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-          Whether it is a wedding, a milestone birthday, or a church thanksgiving, {BRAND.name}{' '}
-          crafts the cake, small chops, mocktails, and room decor until the last guest leaves.
+          {settings.heroSubheadline}
         </p>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
