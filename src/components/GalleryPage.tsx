@@ -135,7 +135,7 @@ export function GalleryPage({ items, settings, onBookItem }: GalleryPageProps) {
                 decoding="async"
                 className="h-full w-full object-cover"
               />
-              <div className="lookbook-veil pointer-events-none absolute inset-0 bg-[#1a1412]/35" />
+              <div className="lookbook-veil pointer-events-none absolute -inset-[38%] rounded-full bg-[#1a1412]/40" />
               <div
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4"
                 style={{

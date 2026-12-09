@@ -78,8 +78,8 @@ export function GallerySection({
                 className="h-full w-full object-cover"
               />
 
-              {/* Resting subtle backdrop that clears smoothly on hover (no blur) */}
-              <div className="lookbook-veil pointer-events-none absolute inset-0 bg-[#1a1412]/35" />
+              {/* Resting circular backdrop oversized to cover all corners cleanly at rest */}
+              <div className="lookbook-veil pointer-events-none absolute -inset-[38%] rounded-full bg-[#1a1412]/40" />
 
               {/* Bottom gradient for crisp legibility */}
               <div
