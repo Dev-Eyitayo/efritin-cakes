@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { BRAND } from '../data/brand';
+import type { SiteSettings } from '../hooks/useSiteContent';
 
 export type AppRoute = 'home' | 'services' | 'gallery' | 'book';
 
 interface NavbarProps {
   route: AppRoute;
+  settings: SiteSettings;
   onNavigate: (route: AppRoute, hash?: string) => void;
 }
 
@@ -16,7 +17,7 @@ const NAV_ITEMS: Array<{ label: string; route: AppRoute; anchor?: string }> = [
   { label: 'Training', route: 'home', anchor: '#training' },
 ];
 
-export function Navbar({ route, onNavigate }: NavbarProps) {
+export function Navbar({ route, settings, onNavigate }: NavbarProps) {
   const [open, setOpen] = useState(false);
 
   const handleItemClick = (item: (typeof NAV_ITEMS)[number]) => {
@@ -42,7 +43,7 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
           />
           <span className="flex flex-col leading-tight">
             <span className="font-display text-lg font-bold tracking-tight text-[var(--text-dark)] sm:text-xl">
-              {BRAND.shortName}
+              {settings.shortName}
             </span>
             <span className="text-[10px] font-semibold tracking-wide text-[var(--text-muted)] uppercase sm:text-[11px]">
               Cakes &amp; Event World
@@ -143,8 +144,10 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      {/* Smoothly Animated Mobile Drawer */}
+      {/* Smoothly Animated Mobile Drawer — inert when closed so hidden links stay out of tab order */}
       <div
+        aria-hidden={!open}
+        inert={!open}
         className={`pointer-events-none mx-auto mt-2 max-w-5xl overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
           open ? 'max-h-96 translate-y-0 opacity-100' : 'max-h-0 -translate-y-2 opacity-0'
         }`}

@@ -31,6 +31,11 @@ async function uploadImage(relPath) {
 }
 
 async function run() {
+  console.log('Cleaning legacy servicePillar & old gallery docs...');
+  await client.delete({
+    query: '*[_type == "servicePillar" || (_type == "galleryItem" && !(_id in ["gallery-01","gallery-02","gallery-03","gallery-04","gallery-05","gallery-06","gallery-07","gallery-08","gallery-09"]))]',
+  });
+
   console.log('Uploading images & seeding Sanity...');
 
   const heroImage = await uploadImage('/images/hero-80th-cake.webp');
@@ -48,171 +53,77 @@ async function run() {
     email: 'Efritincakes@gmail.com',
     instagramHandle: '@efritincakes_desserts',
     instagramUrl: 'https://www.instagram.com/efritincakes_desserts/',
-    heroEyebrow: 'Cakes, Pastries & Event Styling Across Nigeria',
-    heroHeadline: 'We make every celebration unforgettable',
+    heroEyebrow: 'Cakes, pastries & event styling across Nigeria',
+    heroHeadline: 'Custom cakes, small chops & full-room styling',
     heroSubheadline:
-      'Whether it is a wedding, a milestone birthday, or a church thanksgiving, Efritin Cakes & Event World crafts the cake, small chops, mocktails, and room decor until the last guest leaves.',
+      'Whether it is a wedding, a milestone birthday, or a church thanksgiving, Efritin Cakes & Event World crafts the cake, pastries, mocktails, and room decor until the last guest leaves.',
     heroImage,
     aboutHeading: 'Award-winning hospitality, from the first slice to the final toast',
     aboutBio1:
       'Serving celebrations across Nigeria, Efritin Cakes & Event World is a registered baking and event outfit led by Adetola—recognized by PEPVAN for excellence in both Efritin Cakes & Events and Efritin Cocktails.',
     aboutBio2:
-      'Her team pairs classic and sculpted celebration cakes with hot small chops, chilled mocktails, and full venue decoration so hosts can relax and enjoy their guests.',
+      'Her team pairs celebration cakes with pastries, chilled cocktails & mocktails, catering, and full venue decoration so hosts can relax and enjoy their guests.',
     aboutImage,
     aboutCaption: 'Adetola — Award-Winning Creative Director',
     trainingHeading: 'Learn baking & event styling hands-on',
     trainingDescription:
-      'Efritin Cakes & Event World trains unemployed youths in cake baking, buttercream & fondant finishing, pastries, small chops, and balloon & hall decoration.',
+      'Efritin Cakes & Event World trains aspiring makers in cake baking, decorating, pastries, cocktails, and balloon & hall styling.',
   });
-
-  const pillars = [
-    {
-      _id: 'pillar-bakehouse',
-      order: 1,
-      num: '01',
-      eyebrow: 'The Bakehouse',
-      title: 'Wedding, Traditional & Celebration Cakes',
-      description:
-        'From four-tier white & gold wedding centrepieces to sculpted Yoruba traditional engagement pieces—talking drums, beaded calabashes, and aso-oke trunks—every sponge is baked from scratch.',
-      highlights: [
-        'Multi-tier white & gold wedding cakes',
-        'Sculpted traditional engagement cakes',
-        'Rich fruit, red velvet, vanilla & fudge',
-      ],
-      imagePath: '/images/real/traditional-wedding-cakes.webp',
-      defaultService: 'Custom Cake',
-    },
-    {
-      _id: 'pillar-hospitality',
-      order: 2,
-      num: '02',
-      eyebrow: 'Hospitality & Bar',
-      title: 'Small Chops, Pastries & Mocktail Bars',
-      description:
-        'Keep every table warm and welcomed. Crisp spring rolls, golden samosas, peppered beef, oven-fresh loaves, chilled fruit mocktails, and layered dessert parfaits served with care.',
-      highlights: [
-        'Hot small chops platters & puff-puff',
-        'Signature fruit mocktails & cocktails',
-        'Full buffet & reception catering',
-      ],
-      imagePath: '/images/mocktails-desserts.webp',
-      defaultService: 'Pastries & Small Chops',
-    },
-    {
-      _id: 'pillar-styling',
-      order: 3,
-      num: '03',
-      eyebrow: 'The Room',
-      title: 'Venue Decor, Balloons & Event Management',
-      description:
-        'Arrive as a guest at your own celebration. Efritin dresses the hall with draped backdrops, organic balloon garlands, crystal charger table settings, and calm day-of coordination.',
-      highlights: [
-        'Stage drapery & floral backdrops',
-        'Custom colour-matched balloon garlands',
-        'End-to-end event planning & coordination',
-      ],
-      imagePath: '/images/real/reception-table-decor.webp',
-      defaultService: 'Event Decorations',
-    },
-  ];
-
-  for (const p of pillars) {
-    const image = await uploadImage(p.imagePath);
-    await client.createOrReplace({
-      _id: p._id,
-      _type: 'servicePillar',
-      order: p.order,
-      num: p.num,
-      eyebrow: p.eyebrow,
-      title: p.title,
-      description: p.description,
-      highlights: p.highlights,
-      image,
-      imageAlt: p.title,
-      defaultService: p.defaultService,
-    });
-  }
 
   const gallery = [
     {
-      _id: 'gallery-80th',
+      _id: 'gallery-01',
       order: 1,
-      title: '5-Tier 80th Milestone Celebration Cake',
-      category: 'Bespoke Cakes',
-      caption: 'Five-tier purple, white, and gold monogrammed centerpiece crafted for an 80th reception.',
-      details: 'Custom monogram & sugar florals · Delivered & styled on site',
+      title: 'Five-tier milestone celebration cake by Efritin Cakes & Event World',
       imagePath: '/images/hero-80th-cake.webp',
-      defaultService: 'Custom Cake',
     },
     {
-      _id: 'gallery-traditional',
+      _id: 'gallery-02',
       order: 2,
-      title: 'Traditional Engagement & 4-Tier Wedding Set',
-      category: 'Bespoke Cakes',
-      caption: 'Sculpted gangan talking drum, beaded calabash, aso-oke trunk, and gold-latticed wedding tiers.',
-      details: 'Hand-sculpted fondant & rich fruit cake · Traditional & white wedding commission',
+      title: 'Traditional engagement and multi-tier wedding cake display',
       imagePath: '/images/real/traditional-wedding-cakes.webp',
-      defaultService: 'Custom Cake',
     },
     {
-      _id: 'gallery-chops',
+      _id: 'gallery-03',
       order: 3,
-      title: 'Small Chops & Peppered Meat Platter',
-      category: 'Pastries & Bar',
-      caption: 'Crisp spring rolls, golden samosas, and spiced beef prepared fresh for receptions.',
-      details: 'Made-to-order reception trays · Serves 50 to 500+ guests',
+      title: 'Freshly prepared small chops and reception platter',
       imagePath: '/images/real/small-chops-platter.webp',
-      defaultService: 'Pastries & Small Chops',
     },
     {
-      _id: 'gallery-reception',
+      _id: 'gallery-04',
       order: 4,
-      title: 'Gold & Ivory Reception Styling',
-      category: 'Event Styling',
-      caption: 'Full table settings, crystal charger plates, floral centerpieces, and chair drapery.',
-      details: 'Complete hall dressing & guest table hospitality',
+      title: 'Reception table decoration with gold chargers and florals',
       imagePath: '/images/real/reception-table-decor.webp',
-      defaultService: 'Event Decorations',
     },
     {
-      _id: 'gallery-floral',
+      _id: 'gallery-05',
       order: 5,
-      title: 'Pressed-Floral Buttercream Tiers',
-      category: 'Bespoke Cakes',
-      caption: 'Three-tier ivory buttercream finished with pressed botanicals and subtle gold leaf.',
-      details: 'Swiss meringue buttercream · Vanilla bean & berry compote',
+      title: 'Three-tier pressed-floral buttercream cake',
       imagePath: '/images/hero-cake.webp',
-      defaultService: 'Custom Cake',
     },
     {
-      _id: 'gallery-mocktails',
+      _id: 'gallery-06',
       order: 6,
-      title: 'Signature Mocktails & Dessert Table',
-      category: 'Pastries & Bar',
-      caption: 'Chilled fruit mocktails, layered dessert parfaits, and flaky pastries for event bars.',
-      details: 'Freshly mixed non-alcoholic & cocktail bar service',
+      title: 'Chilled mocktails, parfaits, and pastries',
       imagePath: '/images/mocktails-desserts.webp',
-      defaultService: 'Cocktail & Mocktail Bar',
     },
     {
-      _id: 'gallery-balloon',
+      _id: 'gallery-07',
       order: 7,
-      title: 'Organic Balloon & Paper Flower Wall',
-      category: 'Event Styling',
-      caption: 'Custom colour-matched balloon garlands and hand-crafted backdrop florals.',
-      details: 'Birthdays, church dedications & intimate home celebrations',
+      title: 'Custom organic balloon garland and backdrop wall',
       imagePath: '/images/real/balloon-arch-installation.webp',
-      defaultService: 'Balloon Decoration',
     },
     {
-      _id: 'gallery-pastries',
+      _id: 'gallery-08',
       order: 8,
-      title: 'Freshly Baked Loaves & Savory Rolls',
-      category: 'Pastries & Bar',
-      caption: 'Herb-crusted loaves, sausage rolls, and soft dinner rolls straight from our kitchen.',
-      details: 'Daily kitchen bakes & family celebration boxes',
+      title: 'Freshly baked pastries and savory rolls',
       imagePath: '/images/real/artisan-pastries.webp',
-      defaultService: 'Pastries & Small Chops',
+    },
+    {
+      _id: 'gallery-09',
+      order: 9,
+      title: 'Draped stage and floral backdrop decoration',
+      imagePath: '/images/real/milestone-stage-decor.webp',
     },
   ];
 
@@ -223,11 +134,7 @@ async function run() {
       _type: 'galleryItem',
       order: g.order,
       title: g.title,
-      category: g.category,
-      caption: g.caption,
-      details: g.details,
       image,
-      defaultService: g.defaultService,
     });
   }
 

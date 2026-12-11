@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, Expand, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { FaInstagram } from 'react-icons/fa';
 import type { GalleryItem } from '../data/brand';
 import type { SiteSettings } from '../hooks/useSiteContent';
@@ -7,131 +7,118 @@ import type { SiteSettings } from '../hooks/useSiteContent';
 interface GallerySectionProps {
   items: GalleryItem[];
   settings: SiteSettings;
-  onBookItem: (service: string) => void;
+  onBookClick: () => void;
   onViewFullGallery: () => void;
 }
 
 export function GallerySection({
   items,
   settings,
-  onBookItem,
+  onBookClick,
   onViewFullGallery,
 }: GallerySectionProps) {
-  const [selected, setSelected] = useState<GalleryItem | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const previewItems = items.slice(0, 4);
 
   useEffect(() => {
-    if (!selected) return;
+    if (selectedIndex === null) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => closeButtonRef.current?.focus());
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null);
+      if (e.key === 'Escape') setSelectedIndex(null);
+      if (e.key === 'ArrowRight') {
+        setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % previewItems.length));
+      }
+      if (e.key === 'ArrowLeft') {
+        setSelectedIndex((prev) =>
+          prev === null ? null : (prev - 1 + previewItems.length) % previewItems.length
+        );
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selected]);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [selectedIndex, previewItems.length]);
 
   const spanClasses = [
-    'md:col-span-5 h-[360px] sm:h-[420px]',
-    'md:col-span-7 h-[360px] sm:h-[420px]',
-    'md:col-span-7 h-[340px] sm:h-[390px]',
-    'md:col-span-5 h-[340px] sm:h-[390px]',
+    'md:col-span-5 h-[340px] sm:h-[400px]',
+    'md:col-span-7 h-[340px] sm:h-[400px]',
+    'md:col-span-7 h-[320px] sm:h-[380px]',
+    'md:col-span-5 h-[320px] sm:h-[380px]',
   ];
 
+  const selected = selectedIndex !== null ? previewItems[selectedIndex] : null;
+
   return (
-    <section id="gallery" className="border-b border-[var(--hairline)] bg-[var(--bg-warm)] py-20 lg:py-28">
+    <section
+      id="gallery"
+      className="border-b border-[var(--hairline)] bg-[var(--bg-warm)] py-20 lg:py-28"
+    >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-sm font-semibold text-[var(--accent)]">
-              Selected work
-            </p>
+            <p className="text-sm font-semibold text-[var(--accent)]">Selected work</p>
             <h2 className="mt-2 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-[var(--text-dark)] sm:text-5xl">
-              Crafted for real tables &amp; celebrations
+              Moments from recent celebrations
             </h2>
             <p className="mt-3 max-w-xl text-base text-[var(--text-secondary)]">
-              Hover over any photo to lift the backdrop and read the details.
+              Click any photograph to view it full screen.
             </p>
           </div>
 
           <button
             type="button"
             onClick={onViewFullGallery}
-            className="inline-flex h-11 w-fit shrink-0 items-center gap-2 self-start rounded-full border border-[var(--hairline-strong)] bg-white px-6 text-sm font-bold text-[var(--text-dark)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:self-auto"
+            className="inline-flex h-11 w-fit shrink-0 items-center gap-2 self-start rounded-full border border-[var(--hairline-strong)] bg-white px-6 text-sm font-semibold text-[var(--text-dark)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:self-auto"
           >
             <span>View Full Gallery</span>
             <ArrowUpRight className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Asymmetric 4-Piece Preview Grid */}
+        {/* Keyboard-accessible visual mosaic */}
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12">
           {previewItems.map((item, idx) => (
-            <div
+            <button
               key={item.id}
-              onClick={() => setSelected(item)}
-              className={`lookbook-card group relative cursor-pointer overflow-hidden rounded-3xl bg-[var(--text-dark)] shadow-md ${spanClasses[idx]}`}
+              type="button"
+              onClick={() => setSelectedIndex(idx)}
+              aria-label={`View full photo: ${item.alt}`}
+              className={`lookbook-card group relative block w-full cursor-pointer overflow-hidden rounded-3xl bg-[var(--text-dark)] text-left shadow-md ${spanClasses[idx]}`}
             >
               <img
                 src={item.image}
-                alt={item.title}
+                alt={item.alt}
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover"
               />
 
-              {/* Resting circular backdrop oversized to cover all corners cleanly at rest */}
-              <div className="lookbook-veil pointer-events-none absolute -inset-[38%] rounded-full bg-[#1a1412]/40" />
+              <div className="lookbook-veil pointer-events-none absolute -inset-[38%] rounded-full bg-[#1a1412]/28" />
 
-              {/* Bottom gradient for crisp legibility */}
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4"
-                style={{
-                  background:
-                    'linear-gradient(to top, rgba(26, 20, 18, 0.92) 0%, rgba(26, 20, 18, 0.45) 48%, transparent 100%)',
-                }}
-              />
-
-              {/* Top-right expand icon */}
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelected(item);
-                }}
-                aria-label={`Inspect ${item.title}`}
-                className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[var(--text-dark)] shadow-md transition-transform hover:scale-105"
+              <span
+                aria-hidden="true"
+                className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/92 text-[var(--text-dark)] shadow-md backdrop-blur-sm transition-transform duration-300 group-hover:scale-105"
               >
                 <Expand className="h-4 w-4" />
-              </button>
+              </span>
 
-              {/* Title at rest + smooth hover reveal of story & win-oriented CTA */}
-              <div className="absolute right-0 bottom-0 left-0 z-10 p-6 sm:p-7">
-                <span className="text-xs font-medium text-[#f3c677]">
-                  {item.category}
+              <div className="lookbook-caption absolute bottom-4 left-4 z-10">
+                <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/92 px-4 text-xs font-semibold text-[var(--text-dark)] shadow-md backdrop-blur-sm">
+                  <span>View full photo</span>
+                  <Expand className="h-3.5 w-3.5 text-[var(--accent)]" />
                 </span>
-                <h3 className="mt-1 font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
-                  {item.title}
-                </h3>
-
-                <div className="lookbook-caption mt-2.5">
-                  <p className="max-w-lg text-sm leading-relaxed text-white/90">
-                    {item.caption}
-                  </p>
-                  <div className="mt-4">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onBookItem(item.defaultService);
-                      }}
-                      className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
-                    >
-                      <span>Order Something Like This</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
@@ -140,7 +127,7 @@ export function GallerySection({
             href={settings.instagramUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
           >
             <FaInstagram className="h-4 w-4 shrink-0 text-[var(--accent)]" />
             <span>See daily bakes on our social media page</span>
@@ -150,65 +137,80 @@ export function GallerySection({
           <button
             type="button"
             onClick={onViewFullGallery}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
           >
-            <span>Explore all showcase pieces</span>
+            <span>Explore all {items.length} photos</span>
             <ArrowUpRight className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Lightbox */}
-      {selected && (
+      {/* Lightbox with focus management and body scroll lock */}
+      {selected && selectedIndex !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          onClick={() => setSelected(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedIndex(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={selected.title}
+          aria-label="Photo preview"
         >
           <div
-            className="animate-panel relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+            className="animate-panel relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-3xl bg-[#160f14] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeButtonRef}
               type="button"
-              onClick={() => setSelected(null)}
+              onClick={() => setSelectedIndex(null)}
               aria-label="Close preview"
-              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black"
+              className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/30"
             >
               <X className="h-4 w-4" />
             </button>
-            <img
-              src={selected.image}
-              alt={selected.title}
-              className="max-h-[60vh] w-full bg-[var(--bg-warm)] object-contain"
-            />
-            <div className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-end sm:p-8">
-              <div>
-                <span className="text-xs font-bold tracking-wider text-[var(--accent)] uppercase">
-                  {selected.category}
-                </span>
-                <h3 className="mt-1 font-display text-2xl font-bold text-[var(--text-dark)] sm:text-3xl">
-                  {selected.title}
-                </h3>
-                <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
-                  {selected.caption}
-                </p>
-                <p className="mt-1.5 text-xs font-semibold text-[var(--text-muted)]">
-                  {selected.details}
-                </p>
-              </div>
+
+            <div className="relative flex items-center justify-center bg-black/40">
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedIndex(
+                    (selectedIndex - 1 + previewItems.length) % previewItems.length
+                  )
+                }
+                aria-label="Previous photo"
+                className="absolute left-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/30"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+
+              <img
+                src={selected.image}
+                alt={selected.alt}
+                className="max-h-[75vh] w-full object-contain"
+              />
+
+              <button
+                type="button"
+                onClick={() => setSelectedIndex((selectedIndex + 1) % previewItems.length)}
+                aria-label="Next photo"
+                className="absolute right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/30"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between gap-4 px-6 py-4 text-white">
+              <span className="text-xs font-medium text-white/70">
+                Photo {selectedIndex + 1} of {previewItems.length}
+              </span>
               <button
                 type="button"
                 onClick={() => {
-                  const svc = selected.defaultService;
-                  setSelected(null);
-                  onBookItem(svc);
+                  setSelectedIndex(null);
+                  onBookClick();
                 }}
-                className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] sm:text-sm"
               >
-                <span>Order Similar</span>
+                <span>Request a Quote</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
             </div>

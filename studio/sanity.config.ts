@@ -21,8 +21,7 @@ export default defineConfig({
               .id('siteSettings')
               .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
             S.divider(),
-            S.documentTypeListItem('galleryItem').title('Gallery & Works'),
-            S.documentTypeListItem('servicePillar').title('Service Pillars'),
+            S.documentTypeListItem('galleryItem').title('Gallery Photos'),
           ]),
     }),
   ],

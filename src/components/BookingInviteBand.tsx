@@ -1,17 +1,16 @@
 import { ArrowUpRight } from 'lucide-react';
-import { BRAND } from '../data/brand';
+import type { SiteSettings } from '../hooks/useSiteContent';
 
 interface BookingInviteBandProps {
+  settings: SiteSettings;
   onBookClick: () => void;
 }
 
-export function BookingInviteBand({ onBookClick }: BookingInviteBandProps) {
+export function BookingInviteBand({ settings, onBookClick }: BookingInviteBandProps) {
   return (
     <section className="bg-[var(--bg-warm)] py-20 text-[var(--text-dark)] lg:py-28">
       <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
-        <p className="text-sm font-semibold text-[var(--accent)]">
-          Ready to celebrate
-        </p>
+        <p className="text-sm font-semibold text-[var(--accent)]">Ready to celebrate</p>
         <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.015em] sm:text-5xl">
           Get a custom cake or event quote in minutes
         </h2>
@@ -30,10 +29,10 @@ export function BookingInviteBand({ onBookClick }: BookingInviteBandProps) {
             <ArrowUpRight className="h-4 w-4" />
           </button>
           <a
-            href={`tel:+${BRAND.phoneRaw}`}
+            href={`tel:+${settings.phoneRaw}`}
             className="inline-flex h-13 items-center rounded-full border border-[var(--hairline-strong)] bg-white px-7 text-base font-semibold text-[var(--text-dark)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
-            Call {BRAND.phoneDisplay}
+            Call {settings.phoneDisplay}
           </a>
         </div>
       </div>

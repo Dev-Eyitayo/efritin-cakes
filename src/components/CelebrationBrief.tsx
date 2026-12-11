@@ -1,57 +1,49 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { BRAND, CAKE_FLAVOURS, OCCASIONS, SERVICE_OPTIONS } from '../data/brand';
+import { SERVICE_NAMES, type ServiceName } from '../data/brand';
+import type { SiteSettings } from '../hooks/useSiteContent';
 
 interface CelebrationBriefProps {
-  initialService?: string | null;
+  settings: SiteSettings;
+  initialService?: ServiceName | null;
 }
 
-export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
-  const [occasion, setOccasion] = useState<string>(OCCASIONS[0]);
-  const [selectedServices, setSelectedServices] = useState<string[]>(
-    initialService ? [initialService] : ['Custom Cake']
+export function CelebrationBrief({ settings, initialService }: CelebrationBriefProps) {
+  const [selectedServices, setSelectedServices] = useState<ServiceName[]>(
+    initialService ? [initialService] : ['Cakes']
   );
-  const [flavour, setFlavour] = useState<string>(CAKE_FLAVOURS[0]);
-  const [eventDate, setEventDate] = useState<string>('');
-  const [guestCount, setGuestCount] = useState<string>('');
   const [clientName, setClientName] = useState<string>('');
   const [clientContact, setClientContact] = useState<string>('');
+  const [eventDate, setEventDate] = useState<string>('');
+  const [location, setLocation] = useState<string>('');
   const [notes, setNotes] = useState<string>('');
 
   useEffect(() => {
-    if (initialService) {
-      setSelectedServices((prev) => (prev.includes(initialService) ? prev : [...prev, initialService]));
-    }
+    setSelectedServices(initialService ? [initialService] : ['Cakes']);
   }, [initialService]);
 
-  const toggleService = (service: string) => {
+  const toggleService = (service: ServiceName) => {
     setSelectedServices((prev) =>
       prev.includes(service) ? prev.filter((s) => s !== service) : [...prev, service]
     );
   };
 
-  const includesCake = selectedServices.includes('Custom Cake');
-
   const briefText = useMemo(() => {
     const lines = [
-      `Hello Adetola (Efritin Cakes & Event World),`,
+      `Hello Adetola (${settings.brandName}),`,
       ``,
-      `I'd like to plan an order/event:`,
-      `• Occasion: ${occasion}`,
-      `• Services: ${selectedServices.length > 0 ? selectedServices.join(', ') : 'To be discussed'}`,
+      `I would like to request a quote:`,
+      `• Service(s): ${selectedServices.length > 0 ? selectedServices.join(', ') : 'General inquiry'}`,
     ];
-    if (includesCake) {
-      lines.push(`• Cake Flavour: ${flavour}`);
-    }
-    if (eventDate) lines.push(`• Event Date: ${eventDate}`);
-    if (guestCount) lines.push(`• Estimated Guests: ${guestCount}`);
-    if (clientName) lines.push(`• Name: ${clientName}`);
-    if (clientContact) lines.push(`• Contact: ${clientContact}`);
-    if (notes.trim()) lines.push(`• Notes: ${notes.trim()}`);
+    if (clientName.trim()) lines.push(`• Name: ${clientName.trim()}`);
+    if (clientContact.trim()) lines.push(`• Phone: ${clientContact.trim()}`);
+    if (eventDate) lines.push(`• Date: ${eventDate}`);
+    if (location.trim()) lines.push(`• Location / Venue: ${location.trim()}`);
+    if (notes.trim()) lines.push(`• Details: ${notes.trim()}`);
     return lines.join('\n');
-  }, [occasion, selectedServices, includesCake, flavour, eventDate, guestCount, clientName, clientContact, notes]);
+  }, [settings.brandName, selectedServices, clientName, clientContact, eventDate, location, notes]);
 
-  const whatsappUrl = `https://wa.me/${BRAND.phoneRaw}?text=${encodeURIComponent(briefText)}`;
+  const whatsappUrl = `https://wa.me/${settings.phoneRaw}?text=${encodeURIComponent(briefText)}`;
 
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-dark)]">
@@ -60,7 +52,7 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
         <div className="pointer-events-none absolute inset-0">
           <img
             src="/images/hero-cake.webp"
-            alt="Three-tier buttercream celebration cake with pressed florals"
+            alt="Three-tier celebration cake"
             className="h-full w-full object-cover object-center"
           />
           <div
@@ -74,14 +66,14 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <p className="text-sm font-medium text-[#e5b54f]">
-            Booking &amp; event quote · {BRAND.name}
+            Request a quote · {settings.brandName}
           </p>
           <h1 className="mt-2 font-display text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
-            Tell us about your celebration
+            What can we prepare for you?
           </h1>
           <p className="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">
-            Select your occasion, cake flavour, and event services below. Your summary updates live
-            so you can send your request directly to Adetola.
+            Pick one or more of our services below and share a few details about what you have in
+            mind.
           </p>
         </div>
       </div>
@@ -91,32 +83,11 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="space-y-8 lg:col-span-7">
             <div>
-              <label
-                htmlFor="occasion-select"
-                className="block text-sm font-bold text-[var(--text-dark)]"
-              >
-                1. What are you celebrating?
-              </label>
-              <select
-                id="occasion-select"
-                value={occasion}
-                onChange={(e) => setOccasion(e.target.value)}
-                className="mt-2.5 h-12 w-full rounded-xl border border-[var(--hairline-strong)] bg-white px-4 text-base text-[var(--text-dark)]"
-              >
-                {OCCASIONS.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <span className="block text-sm font-bold text-[var(--text-dark)]">
-                2. Which services do you need?
+              <span className="block text-sm font-semibold text-[var(--text-dark)]">
+                1. Select service(s)
               </span>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {SERVICE_OPTIONS.map((service) => {
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {SERVICE_NAMES.map((service) => {
                   const active = selectedServices.includes(service);
                   return (
                     <button
@@ -124,13 +95,13 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
                       type="button"
                       onClick={() => toggleService(service)}
                       aria-pressed={active}
-                      className={`inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
+                      className={`inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-all ${
                         active
-                          ? 'bg-[var(--accent)] text-white'
-                          : 'border border-[var(--hairline-strong)] bg-white text-[var(--text-secondary)] hover:text-[var(--text-dark)]'
+                          ? 'bg-[var(--accent)] text-white shadow-xs'
+                          : 'border border-[var(--hairline-strong)] bg-white text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-dark)]'
                       }`}
                     >
-                      {active && <Check className="h-3.5 w-3.5" />}
+                      {active && <Check className="h-4 w-4" />}
                       <span>{service}</span>
                     </button>
                   );
@@ -138,80 +109,18 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
               </div>
             </div>
 
-            {includesCake && (
-              <div>
-                <span className="block text-sm font-bold text-[var(--text-dark)]">
-                  3. Preferred cake flavour
-                </span>
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  {CAKE_FLAVOURS.map((item) => {
-                    const active = flavour === item;
-                    return (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => setFlavour(item)}
-                        aria-pressed={active}
-                        className={`h-10 rounded-full px-4 text-sm font-semibold transition-colors ${
-                          active
-                            ? 'bg-[var(--text-dark)] text-white'
-                            : 'border border-[var(--hairline-strong)] bg-white text-[var(--text-secondary)] hover:text-[var(--text-dark)]'
-                        }`}
-                      >
-                        {item}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="event-date"
-                  className="block text-sm font-bold text-[var(--text-dark)]"
-                >
-                  Event date
-                </label>
-                <input
-                  id="event-date"
-                  type="date"
-                  value={eventDate}
-                  onChange={(e) => setEventDate(e.target.value)}
-                  className="mt-2 h-12 w-full rounded-xl border border-[var(--hairline-strong)] bg-white px-4 text-base text-[var(--text-dark)]"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="guest-count"
-                  className="block text-sm font-bold text-[var(--text-dark)]"
-                >
-                  Estimated guests or cake size
-                </label>
-                <input
-                  id="guest-count"
-                  type="text"
-                  placeholder="e.g. 150 guests or 10-inch 2-tier"
-                  value={guestCount}
-                  onChange={(e) => setGuestCount(e.target.value)}
-                  className="mt-2 h-12 w-full rounded-xl border border-[var(--hairline-strong)] bg-white px-4 text-base text-[var(--text-dark)]"
-                />
-              </div>
-            </div>
-
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="client-name"
-                  className="block text-sm font-bold text-[var(--text-dark)]"
+                  className="block text-sm font-semibold text-[var(--text-dark)]"
                 >
-                  Your name
+                  2. Your name
                 </label>
                 <input
                   id="client-name"
                   type="text"
-                  placeholder="e.g. Folake Adeyemi"
+                  placeholder="Your full name"
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   className="mt-2 h-12 w-full rounded-xl border border-[var(--hairline-strong)] bg-white px-4 text-base text-[var(--text-dark)]"
@@ -220,9 +129,9 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
               <div>
                 <label
                   htmlFor="client-contact"
-                  className="block text-sm font-bold text-[var(--text-dark)]"
+                  className="block text-sm font-semibold text-[var(--text-dark)]"
                 >
-                  Phone or WhatsApp
+                  Phone number
                 </label>
                 <input
                   id="client-contact"
@@ -235,17 +144,51 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
               </div>
             </div>
 
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="event-date"
+                  className="block text-sm font-semibold text-[var(--text-dark)]"
+                >
+                  3. Preferred date (optional)
+                </label>
+                <input
+                  id="event-date"
+                  type="date"
+                  value={eventDate}
+                  onChange={(e) => setEventDate(e.target.value)}
+                  className="mt-2 h-12 w-full rounded-xl border border-[var(--hairline-strong)] bg-white px-4 text-base text-[var(--text-dark)]"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="event-location"
+                  className="block text-sm font-semibold text-[var(--text-dark)]"
+                >
+                  Event city or delivery area (optional)
+                </label>
+                <input
+                  id="event-location"
+                  type="text"
+                  placeholder="City or venue area"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  className="mt-2 h-12 w-full rounded-xl border border-[var(--hairline-strong)] bg-white px-4 text-base text-[var(--text-dark)]"
+                />
+              </div>
+            </div>
+
             <div>
               <label
                 htmlFor="event-notes"
-                className="block text-sm font-bold text-[var(--text-dark)]"
+                className="block text-sm font-semibold text-[var(--text-dark)]"
               >
-                Colours, theme, or special requests
+                4. Tell us what you need
               </label>
               <textarea
                 id="event-notes"
-                rows={3}
-                placeholder="Share your colour palette, venue location, or cake inspiration"
+                rows={4}
+                placeholder="Share details such as cake size, quantities, event type, colours, or training questions"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 className="mt-2 w-full rounded-xl border border-[var(--hairline-strong)] bg-white p-4 text-base text-[var(--text-dark)]"
@@ -253,33 +196,33 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
             </div>
           </div>
 
-          {/* Live Order Summary */}
-          <div className="lg:sticky lg:top-24 lg:col-span-5">
+          {/* Live Quote Summary */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
             <div className="rounded-3xl border border-[var(--hairline-strong)] bg-white p-7 shadow-xl sm:p-8">
               <div className="border-b border-[var(--hairline)] pb-4">
-                <span className="text-xs font-bold tracking-wider text-[var(--accent)] uppercase">
-                  Efritin Order Summary
+                <span className="text-xs font-semibold text-[var(--accent)]">
+                  Quote summary
                 </span>
-                <h2 className="mt-1 font-display text-2xl font-bold text-[var(--text-dark)]">
-                  Your Celebration Brief
+                <h2 className="mt-1 font-display text-2xl font-semibold text-[var(--text-dark)]">
+                  Your Request
                 </h2>
               </div>
 
               <dl className="mt-5 space-y-3.5 text-sm">
                 <div className="flex justify-between gap-4 border-b border-[var(--hairline)] pb-2.5">
-                  <dt className="text-[var(--text-muted)]">Occasion</dt>
-                  <dd className="text-right font-semibold text-[var(--text-dark)]">{occasion}</dd>
-                </div>
-                <div className="flex justify-between gap-4 border-b border-[var(--hairline)] pb-2.5">
-                  <dt className="text-[var(--text-muted)]">Services</dt>
+                  <dt className="text-[var(--text-muted)]">Selected</dt>
                   <dd className="text-right font-semibold text-[var(--text-dark)]">
-                    {selectedServices.length > 0 ? selectedServices.join(', ') : 'None selected yet'}
+                    {selectedServices.length > 0
+                      ? selectedServices.join(', ')
+                      : 'None selected yet'}
                   </dd>
                 </div>
-                {includesCake && (
+                {clientName.trim() && (
                   <div className="flex justify-between gap-4 border-b border-[var(--hairline)] pb-2.5">
-                    <dt className="text-[var(--text-muted)]">Cake Flavour</dt>
-                    <dd className="text-right font-semibold text-[var(--text-dark)]">{flavour}</dd>
+                    <dt className="text-[var(--text-muted)]">Name</dt>
+                    <dd className="text-right font-semibold text-[var(--text-dark)]">
+                      {clientName.trim()}
+                    </dd>
                   </div>
                 )}
                 <div className="flex justify-between gap-4 border-b border-[var(--hairline)] pb-2.5">
@@ -288,12 +231,14 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
                     {eventDate || 'Flexible / TBD'}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-4 border-b border-[var(--hairline)] pb-2.5">
-                  <dt className="text-[var(--text-muted)]">Scale</dt>
-                  <dd className="text-right font-semibold text-[var(--text-dark)]">
-                    {guestCount || 'To be discussed'}
-                  </dd>
-                </div>
+                {location.trim() && (
+                  <div className="flex justify-between gap-4 border-b border-[var(--hairline)] pb-2.5">
+                    <dt className="text-[var(--text-muted)]">Location</dt>
+                    <dd className="text-right font-semibold text-[var(--text-dark)]">
+                      {location.trim()}
+                    </dd>
+                  </div>
+                )}
               </dl>
 
               <div className="mt-6">
@@ -309,7 +254,7 @@ export function CelebrationBrief({ initialService }: CelebrationBriefProps) {
               </div>
 
               <p className="mt-4 text-center text-xs font-medium text-[var(--text-muted)]">
-                Direct line: {BRAND.phoneDisplay} · {BRAND.hours}
+                Direct line: {settings.phoneDisplay} · {settings.hours}
               </p>
             </div>
           </div>

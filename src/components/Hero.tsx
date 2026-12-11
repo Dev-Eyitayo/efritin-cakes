@@ -33,7 +33,7 @@ export function Hero({ settings, onBookClick }: HeroProps) {
   ];
 
   return (
-    <section className="relative flex min-h-[640px] h-screen max-h-[940px] w-full items-center justify-center overflow-hidden bg-[#231126]">
+    <section className="sticky top-0 z-0 flex h-svh min-h-[640px] w-full items-center justify-center overflow-hidden bg-[#231126]">
       {/* Full-bleed real cake & maker photograph */}
       <div className="pointer-events-none absolute inset-0">
         <img
@@ -79,11 +79,11 @@ export function Hero({ settings, onBookClick }: HeroProps) {
       {/* Clean, centered, product-specific hero */}
       <div className="relative z-10 mx-auto max-w-4xl px-6 pt-16 text-center">
         <p className="mb-4 text-sm font-medium text-[#e5b54f]">
-          Cakes, pastries &amp; event styling across Nigeria
+          {settings.heroEyebrow}
         </p>
 
         <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-white sm:text-6xl lg:text-[68px]">
-          Custom cakes, small chops &amp; full-room styling
+          {settings.heroHeadline}
         </h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">

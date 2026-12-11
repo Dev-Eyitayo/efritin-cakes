@@ -1,24 +1,29 @@
-export interface GalleryItem {
+export const SERVICE_NAMES = [
+  'Cocktail and Mocktail',
+  'Cakes',
+  'Event Management',
+  'Pastries',
+  'Balloon Decoration',
+  'Event Decorations',
+  'Dessert and Ice Cream',
+  'Catering Services',
+  'Training',
+] as const;
+
+export type ServiceName = (typeof SERVICE_NAMES)[number];
+
+export interface ServiceCardItem {
   id: string;
-  title: string;
-  category: 'Bespoke Cakes' | 'Pastries & Bar' | 'Event Styling';
-  caption: string;
-  details: string;
+  name: ServiceName;
   image: string;
-  aspect: 'tall' | 'wide' | 'square';
-  defaultService: string;
+  aspect: 'portrait' | 'landscape' | 'square';
+  column: 1 | 2 | 3;
 }
 
-export interface HospitalityPillar {
+export interface GalleryItem {
   id: string;
-  num: string;
-  eyebrow: string;
-  title: string;
-  description: string;
-  highlights: string[];
   image: string;
-  imageAlt: string;
-  defaultService: string;
+  alt: string;
 }
 
 export const BRAND = {
@@ -35,165 +40,122 @@ export const BRAND = {
   instagramUrl: 'https://www.instagram.com/efritincakes_desserts/',
 };
 
-export const HOSPITALITY_PILLARS: HospitalityPillar[] = [
+// Strictly the 9 services from Efritin's service roster, arranged across 3 staggered editorial columns
+export const SERVICES_LIST: ServiceCardItem[] = [
+  // Column 1
   {
-    id: 'bakehouse',
-    num: '01',
-    eyebrow: 'The Bakehouse',
-    title: 'Wedding, Traditional & Celebration Cakes',
-    description:
-      'From four-tier white & gold wedding centrepieces to sculpted Yoruba traditional engagement pieces—talking drums, beaded calabashes, and aso-oke trunks—every sponge is baked from scratch.',
-    highlights: [
-      'Multi-tier white & gold wedding cakes',
-      'Sculpted traditional engagement cakes',
-      'Rich fruit, red velvet, vanilla & fudge',
-    ],
-    image: '/images/real/traditional-wedding-cakes.webp',
-    imageAlt: 'Sculpted Yoruba traditional engagement cake alongside a 4-tier wedding cake',
-    defaultService: 'Custom Cake',
+    id: 'cocktail-and-mocktail',
+    name: 'Cocktail and Mocktail',
+    image: '/images/real/cocktail-mocktail.webp',
+    aspect: 'square',
+    column: 1,
   },
   {
-    id: 'hospitality',
-    num: '02',
-    eyebrow: 'Hospitality & Bar',
-    title: 'Small Chops, Pastries & Mocktail Bars',
-    description:
-      'Keep every table warm and welcomed. Crisp spring rolls, golden samosas, peppered beef, oven-fresh loaves, chilled fruit mocktails, and layered dessert parfaits served with care.',
-    highlights: [
-      'Hot small chops platters & puff-puff',
-      'Signature fruit mocktails & cocktails',
-      'Full buffet & reception catering',
-    ],
+    id: 'pastries',
+    name: 'Pastries',
+    image: '/images/real/artisan-pastries.webp',
+    aspect: 'portrait',
+    column: 1,
+  },
+  {
+    id: 'dessert-and-ice-cream',
+    name: 'Dessert and Ice Cream',
     image: '/images/mocktails-desserts.webp',
-    imageAlt: 'Chilled berry and citrus mocktails served with dessert parfaits and pastries',
-    defaultService: 'Pastries & Small Chops',
+    aspect: 'landscape',
+    column: 1,
+  },
+
+  // Column 2 (Centerpiece column)
+  {
+    id: 'cakes',
+    name: 'Cakes',
+    image: '/images/real/traditional-wedding-cakes.webp',
+    aspect: 'portrait',
+    column: 2,
   },
   {
-    id: 'styling',
-    num: '03',
-    eyebrow: 'The Room',
-    title: 'Venue Decor, Balloons & Event Management',
-    description:
-      'Arrive as a guest at your own celebration. Efritin dresses the hall with draped backdrops, organic balloon garlands, crystal charger table settings, and calm day-of coordination.',
-    highlights: [
-      'Stage drapery & floral backdrops',
-      'Custom colour-matched balloon garlands',
-      'End-to-end event planning & coordination',
-    ],
+    id: 'balloon-decoration',
+    name: 'Balloon Decoration',
+    image: '/images/real/balloon-arch-installation.webp',
+    aspect: 'portrait',
+    column: 2,
+  },
+  {
+    id: 'catering-services',
+    name: 'Catering Services',
+    image: '/images/real/small-chops-platter.webp',
+    aspect: 'landscape',
+    column: 2,
+  },
+
+  // Column 3
+  {
+    id: 'event-management',
+    name: 'Event Management',
+    image: '/images/real/milestone-stage-decor.webp',
+    aspect: 'portrait',
+    column: 3,
+  },
+  {
+    id: 'event-decorations',
+    name: 'Event Decorations',
     image: '/images/real/reception-table-decor.webp',
-    imageAlt: 'Gold and ivory reception table setting with floral centerpieces',
-    defaultService: 'Event Decorations',
+    aspect: 'landscape',
+    column: 3,
+  },
+  {
+    id: 'training',
+    name: 'Training',
+    image: '/images/adetola-awards.webp',
+    aspect: 'square',
+    column: 3,
   },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: '80th-cake',
-    title: 'Milestone Celebration Cake',
-    category: 'Bespoke Cakes',
-    caption: 'Five-tier purple, white, and gold monogrammed centerpiece crafted for an 80th reception.',
-    details: 'Custom monogram & sugar florals · Delivered & styled on site',
+    id: 'work-01',
     image: '/images/hero-80th-cake.webp',
-    aspect: 'tall',
-    defaultService: 'Custom Cake',
+    alt: 'Five-tier milestone celebration cake by Efritin Cakes & Event World',
   },
   {
-    id: 'traditional-wedding',
-    title: 'Traditional Engagement & 4-Tier Wedding Set',
-    category: 'Bespoke Cakes',
-    caption: 'Sculpted gangan talking drum, beaded calabash, aso-oke trunk, and gold-latticed wedding tiers.',
-    details: 'Hand-sculpted fondant & rich fruit cake · Traditional & white wedding commission',
+    id: 'work-02',
     image: '/images/real/traditional-wedding-cakes.webp',
-    aspect: 'wide',
-    defaultService: 'Custom Cake',
+    alt: 'Traditional engagement and multi-tier wedding cake display',
   },
   {
-    id: 'small-chops',
-    title: 'Small Chops & Peppered Meat Platter',
-    category: 'Pastries & Bar',
-    caption: 'Crisp spring rolls, golden samosas, and spiced beef prepared fresh for receptions.',
-    details: 'Made-to-order reception trays · Serves 50 to 500+ guests',
+    id: 'work-03',
     image: '/images/real/small-chops-platter.webp',
-    aspect: 'square',
-    defaultService: 'Pastries & Small Chops',
+    alt: 'Freshly prepared small chops and reception platter',
   },
   {
-    id: 'reception-tables',
-    title: 'Gold & Ivory Reception Styling',
-    category: 'Event Styling',
-    caption: 'Full table settings, crystal charger plates, floral centerpieces, and chair drapery.',
-    details: 'Complete hall dressing & guest table hospitality',
+    id: 'work-04',
     image: '/images/real/reception-table-decor.webp',
-    aspect: 'wide',
-    defaultService: 'Event Decorations',
+    alt: 'Reception table decoration with gold chargers and florals',
   },
   {
-    id: 'floral-buttercream',
-    title: 'Pressed-Floral Buttercream Tiers',
-    category: 'Bespoke Cakes',
-    caption: 'Three-tier ivory buttercream finished with pressed botanicals and subtle gold leaf.',
-    details: 'Swiss meringue buttercream · Vanilla bean & berry compote',
+    id: 'work-05',
     image: '/images/hero-cake.webp',
-    aspect: 'wide',
-    defaultService: 'Custom Cake',
+    alt: 'Three-tier pressed-floral buttercream cake',
   },
   {
-    id: 'mocktails-spread',
-    title: 'Signature Mocktails & Dessert Table',
-    category: 'Pastries & Bar',
-    caption: 'Chilled fruit mocktails, layered dessert parfaits, and flaky pastries for event bars.',
-    details: 'Freshly mixed non-alcoholic & cocktail bar service',
+    id: 'work-06',
     image: '/images/mocktails-desserts.webp',
-    aspect: 'square',
-    defaultService: 'Cocktail & Mocktail Bar',
+    alt: 'Chilled mocktails, parfaits, and pastries',
   },
   {
-    id: 'balloon-arch',
-    title: 'Organic Balloon & Paper Flower Wall',
-    category: 'Event Styling',
-    caption: 'Custom colour-matched balloon garlands and hand-crafted backdrop florals.',
-    details: 'Birthdays, church dedications & intimate home celebrations',
+    id: 'work-07',
     image: '/images/real/balloon-arch-installation.webp',
-    aspect: 'tall',
-    defaultService: 'Balloon Decoration',
+    alt: 'Custom organic balloon garland and backdrop wall',
   },
   {
-    id: 'artisan-pastries',
-    title: 'Freshly Baked Loaves & Savory Rolls',
-    category: 'Pastries & Bar',
-    caption: 'Herb-crusted loaves, sausage rolls, and soft dinner rolls straight from our kitchen.',
-    details: 'Daily kitchen bakes & family celebration boxes',
+    id: 'work-08',
     image: '/images/real/artisan-pastries.webp',
-    aspect: 'wide',
-    defaultService: 'Pastries & Small Chops',
+    alt: 'Freshly baked pastries and savory rolls',
+  },
+  {
+    id: 'work-09',
+    image: '/images/real/milestone-stage-decor.webp',
+    alt: 'Draped stage and floral backdrop decoration',
   },
 ];
-
-export const OCCASIONS = [
-  'Wedding & Traditional Engagement',
-  'Birthday Celebration',
-  'Wedding Anniversary',
-  'Naming / Dedication / Thanksgiving',
-  'Corporate or Church Event',
-  'Youth Baking & Event Training',
-] as const;
-
-export const SERVICE_OPTIONS = [
-  'Custom Cake',
-  'Pastries & Small Chops',
-  'Cocktail & Mocktail Bar',
-  'Dessert & Ice Cream',
-  'Balloon Decoration',
-  'Event Decorations',
-  'Catering Services',
-  'Full Event Management',
-] as const;
-
-export const CAKE_FLAVOURS = [
-  'Rich Fruit Cake',
-  'Red Velvet',
-  'Madagascar Vanilla',
-  'Chocolate Fudge',
-  'Coconut & Cream',
-  'Marble Sponge',
-] as const;
